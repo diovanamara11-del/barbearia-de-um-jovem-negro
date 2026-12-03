@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbearia de um Jovem Negro | Agendamentos</title>
+<style>
+:root{--bg:#101211;--panel:#191e1b;--panel2:#222925;--text:#f4f2eb;--muted:#b8c0b8;--gold:#d6ad68;--line:#343d36;--green:#a9c7a5;--red:#e39a91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:22px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}
+.brand{font-weight:850;letter-spacing:.07em;color:var(--gold);font-size:18px}.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.16em}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--gold);color:#171914;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button.secondary,.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:1080px;margin:0 auto;padding:30px 20px 70px}.hero{padding:35px 0 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:10px 0 14px;max-width:680px}.hero p{color:var(--muted);max-width:580px}.hero-card{background:linear-gradient(145deg,#26312a,#171b18);border:1px solid var(--line);border-radius:22px;padding:25px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}.hero-card strong{font-size:22px;color:var(--gold)}.hero-card .scissors{font-size:52px}
+.section{margin-top:35px}.section h2{font-size:25px;margin:0 0 15px}.muted{color:var(--muted)}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.service{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:17px}.service b{display:block;font-size:18px}.price{font-size:24px;color:var(--gold);font-weight:850;margin:8px 0 2px}.service small{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:15px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;color:var(--muted);font-weight:700}input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#111613;color:var(--text);font:inherit}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.check{display:flex;align-items:flex-start;gap:9px;background:#111613;border:1px solid var(--line);border-radius:12px;padding:12px}.check input{width:auto;margin-top:5px;accent-color:var(--gold)}.check span{font-size:14px}.check em{display:block;color:var(--gold);font-style:normal;font-weight:750}
+.notice{background:#252b25;border-left:3px solid var(--gold);padding:12px 14px;border-radius:8px;color:var(--muted);font-size:13px;margin:14px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.result{margin-top:16px;padding:15px;border-radius:13px;background:#202a22;border:1px solid #3d5942;display:none}.result.show{display:block}.result strong{color:var(--green)}
+.admin{display:none}.admin.show{display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button.active{background:var(--gold);color:#171914}.appointment{border:1px solid var(--line);background:#111613;border-radius:12px;padding:13px;margin:9px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}.appointment small{display:block;color:var(--muted)}.status{font-size:12px;color:var(--green)}.danger{background:#512d2a;color:#ffe4df}.empty{padding:20px;color:var(--muted);text-align:center;border:1px dashed var(--line);border-radius:12px}
+footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr}.services{grid-template-columns:1fr}.checks{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.appointment{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand">BARBEARIA DE UM JOVEM NEGRO<small>SEU ESTILO • SUA IDENTIDADE</small></div><nav><button class="secondary" onclick="document.getElementById('agendar').scrollIntoView({behavior:'smooth'})">Agendar</button><button class="secondary" onclick="toggleAdmin()">Painel da equipe</button></nav></header>
+<main>
+<section class="hero"><div><div class="kicker">Atendimento com hora marcada</div><h1>Seu visual em boas mãos.</h1><p>Um espaço de cuidado, estilo e identidade. Escolha seu serviço, encontre um horário livre e faça seu agendamento online.</p><button onclick="document.getElementById('agendar').scrollIntoView({behavior:'smooth'})">Quero agendar →</button></div><div class="hero-card"><div class="scissors">✂️</div><div><strong>Sexta, sábado e domingo</strong><div class="muted">Das 08h30 às 19h30</div></div></div></section>
+<section class="section"><h2>Nossos serviços</h2><div class="services">
+<div class="service"><b>✂️ Corte de cabelo</b><div class="price">R$ 15,00</div><small>30 minutos • Edson ou Benjamin*</small></div>
+<div class="service"><b>🎨 Pigmentação</b><div class="price">R$ 20,00</div><small>1 hora • Somente Edson</small></div>
+<div class="service"><b>〰️ Tranças nagô masculinas</b><div class="price">R$ 25,00</div><small>De 1 a 3 horas • Diovana • Sem Jumbo</small></div>
+</div><p class="muted" style="font-size:12px">*Benjamin não atende às sextas-feiras. O preço das tranças informado é o valor inicial cadastrado.</p></section>
+<section class="section" id="agendar"><h2>Agende seu horário</h2><p class="muted">Selecione um ou mais serviços. O sistema procura profissionais disponíveis para o horário escolhido.</p>
+<div class="panel"><form id="bookingForm">
+<div class="field full"><label>Serviços (pode selecionar mais de um)</label><div class="checks">
+<label class="check"><input type="checkbox" name="service" value="corte"><span><b>Corte de cabelo</b><em>R$ 15 • 30 min</em></span></label>
+<label class="check"><input type="checkbox" name="service" value="pigmentacao"><span><b>Pigmentação</b><em>R$ 20 • 1 hora</em></span></label>
+<label class="check"><input type="checkbox" name="service" value="trancas"><span><b>Tranças nagô</b><em>R$ 25 • 1 a 3 horas</em></span></label>
+</div></div>
+<div class="field full" id="braidDuration" style="display:none"><label for="braidHours">Tempo estimado para as tranças (conforme tamanho e desenho)</label><select id="braidHours"><option value="1">1 hora</option><option value="2">2 horas</option><option value="3">3 horas</option></select></div>
+<div class="formgrid" style="margin-top:14px">
+<div class="field"><label for="date">Data (sexta, sábado ou domingo)</label><input id="date" type="date" required></div>
+<div class="field"><label for="time">Horário de início</label><select id="time" required><option value="">Escolha uma data primeiro</option></select></div>
+<div class="field"><label for="name">Seu nome</label><input id="name" required maxlength="70" placeholder="Nome completo"></div>
+<div class="field"><label for="phone">Seu WhatsApp</label><input id="phone" required inputmode="tel" placeholder="(21) 99999-9999"></div>
+</div>
+<div class="notice">Cortes são distribuídos automaticamente entre Edson e Benjamin conforme a agenda. Às sextas, os cortes ficam somente com Edson. Pigmentação é feita por Edson e tranças por Diovana. Serviços combinados reservam os profissionais necessários no mesmo horário.</div>
+<div class="actions"><button type="submit">Confirmar agendamento</button></div>
+<div class="result" id="bookingResult" aria-live="polite"></div>
+</form></div></section>
+<section class="section admin" id="admin"><h2>Painel da equipe</h2><p class="muted">Área demonstrativa para acompanhar e cadastrar atendimentos. Os dados deste protótipo ficam salvos neste navegador.</p>
+<div class="panel"><div class="tabs"><button class="secondary active" data-tab="agenda" onclick="showTab('agenda',this)">Agenda</button><button class="secondary" data-tab="manual" onclick="showTab('manual',this)">Cadastrar atendimento</button><button class="secondary" data-tab="blocks" onclick="showTab('blocks',this)">Bloquear horário</button></div>
+<div id="tab-agenda"><div class="field"><label for="adminDate">Ver agenda do dia</label><input type="date" id="adminDate"></div><div id="appointments"></div></div>
+<div id="tab-manual" style="display:none"><form id="manualForm"><div class="formgrid">
+<div class="field"><label>Nome do cliente</label><input id="mName" required></div><div class="field"><label>WhatsApp do cliente</label><input id="mPhone" placeholder="(21) 99999-9999"></div>
+<div class="field"><label>Serviço</label><select id="mService"><option value="corte">Corte de cabelo</option><option value="pigmentacao">Pigmentação</option><option value="trancas">Tranças nagô</option></select></div><div class="field"><label>Profissional</label><select id="mPro"></select></div>
+<div class="field"><label>Data</label><input id="mDate" type="date" required></div><div class="field"><label>Horário</label><select id="mTime"></select></div>
+</div><div class="field" id="mBraidWrap" style="display:none;margin-top:12px"><label>Duração das tranças</label><select id="mBraid"><option value="1">1 hora</option><option value="2">2 horas</option><option value="3">3 horas</option></select></div><div class="actions"><button type="submit">Salvar atendimento</button></div></form></div>
+<div id="tab-blocks" style="display:none"><form id="blockForm"><div class="formgrid"><div class="field"><label>Profissional</label><select id="blockPro"><option>Edson</option><option>Benjamin</option><option>Diovana</option></select></div><div class="field"><label>Data</label><input id="blockDate" type="date" required></div><div class="field"><label>Horário de início</label><select id="blockTime"></select></div><div class="field"><label>Duração</label><select id="blockDuration"><option value="0.5">30 minutos</option><option value="1">1 hora</option><option value="2">2 horas</option><option value="3">3 horas</option></select></div></div><div class="actions"><button type="submit">Bloquear horário</button></div></form><div id="blocksList"></div></div>
+</div></section>
+</main>
+<footer>Barbearia de um Jovem Negro • Atendimento sexta, sábado e domingo • 08h30 às 19h30<br>Agendamentos sujeitos à disponibilidade da equipe.</footer>
+<script>
+const OWNER_WA='5521959282301';
+const pros={Edson:{wa:'5521959282301',days:[5,6,0]},Benjamin:{wa:'5521984799032',days:[6,0]},Diovana:{wa:'5521959282301',days:[5,6,0]}};
+const svc={corte:{label:'Corte de cabelo',price:15,duration:.5},pigmentacao:{label:'Pigmentação',price:20,duration:1},trancas:{label:'Tranças nagô masculinas',price:25,duration:1}};
+const START=8.5,END=19.5;
+let bookings=JSON.parse(localStorage.getItem('bjng_bookings')||'[]'),blocks=JSON.parse(localStorage.getItem('bjng_blocks')||'[]');
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+function save(){localStorage.setItem('bjng_bookings',JSON.stringify(bookings));localStorage.setItem('bjng_blocks',JSON.stringify(blocks))}
+function dateDay(d){return new Date(d+'T12:00:00').getDay()}
+function validDay(d){return [5,6,0].includes(dateDay(d))}
+function times(){let a=[];for(let t=START;t<END;t+=.5)a.push(t);return a}
+function fmt(t){let h=Math.floor(t),m=(t-h)*60;return pad(h)+':'+pad(m)}
+function options(el){el.innerHTML=times().map(t=>`<option value="${t}">${fmt(t)}</option>`).join('')}
+function getDuration(keys,braidH){return keys.reduce((n,k)=>n+(k==='trancas'?Number(braidH):svc[k].duration),0)}
+function assigned(keys,date,start,duration,ignoreId=null){
+ let needs=[];
+ if(keys.includes('pigmentacao'))needs.push({pro:'Edson',duration:keys.filter(k=>k!=='trancas').reduce((a,k)=>a+svc[k].duration,0)});
+ if(keys.includes('trancas'))needs.push({pro:'Diovana',duration:Number($('braidHours').value)});
+ if(keys.includes('corte')){
+  let candidates=dateDay(date)===5?['Edson']:['Edson','Benjamin'];
+  let chosen=candidates.find(p=>free(p,date,start,keys.includes('pigmentacao')?duration:svc.corte.duration,ignoreId));
+  if(!chosen)return null;
+  if(needs.some(n=>n.pro===chosen)){needs.find(n=>n.pro===chosen).duration=Math.max(needs.find(n=>n.pro===chosen).duration,svc.corte.duration)}
+  else needs.push({pro:chosen,duration:svc.corte.duration});
+ }
+ if(!needs.length)return null;
+ if(needs.some(n=>!pros[n.pro].days.includes(dateDay(date))||!free(n.pro,date,start,n.duration,ignoreId)))return null;
+ return needs;
+}
+function free(pro,date,start,duration,ignoreId=null){
+ if(start<START||start+duration>END)return false;
+ if(blocks.some(b=>b.pro===pro&&b.date===date&&overlap(start,start+duration,b.start,b.end)))return false;
+ return !bookings.some(b=>b.id!==ignoreId&&b.date===date&&(b.assignments||[]).some(a=>a.pro===pro&&overlap(start,start+duration,a.start,a.end)));
+}
+function overlap(a,b,c,d){return a<d&&c<b}
+function selected(){return [...document.querySelectorAll('input[name=service]:checked')].map(x=>x.value)}
+function refreshTimes(){
+ const d=$('date').value,keys=selected(),dur=getDuration(keys,$('braidHours').value),el=$('time');el.innerHTML='';
+ if(!d||!keys.length||!validDay(d)){el.innerHTML='<option value="">Selecione uma sexta, sábado ou domingo e os serviços</option>';return}
+ let found=0;times().forEach(t=>{if(t+dur<=END&&assigned(keys,d,t,dur)){el.add(new Option(fmt(t),t));found++}});
+ if(!found)el.innerHTML='<option value="">Não há horários disponíveis nesta data</option>';
+}
+document.querySelectorAll('input[name=service]').forEach(x=>x.addEventListener('change',()=>{$('braidDuration').style.display=selected().includes('trancas')?'block':'none';refreshTimes()}));
+$('date').addEventListener('change',refreshTimes);$('braidHours').addEventListener('change',refreshTimes);
+$('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();let keys=selected(),date=$('date').value,start=Number($('time').value),duration=getDuration(keys,$('braidHours').value);
+ if(!keys.length||!date||!$('time').value)return alert('Selecione serviço, data e horário.');
+ let assignments=assigned(keys,date,start,duration);if(!assignments)return alert('Esse horário acabou de ficar indisponível. Escolha outro.');
+ let name=$('name').value.trim(),phone=$('phone').value.trim();if(!name||!phone)return;
+ let total=keys.reduce((s,k)=>s+svc[k].price,0);
+ let item={id:Date.now().toString(),name,phone,keys,date,start,duration,total,assignments:assignments.map(a=>({pro:a.pro,start,end:start+a.duration})),status:'Confirmado',manual:false};
+ bookings.push(item);save();renderAgenda();refreshTimes();
+ let detail=keys.map(k=>svc[k].label).join(' + '),who=assignments.map(a=>a.pro).join(' e ');
+ let msg=`Olá, Edson! Novo agendamento confirmado pelo site:%0ACliente: ${encodeURIComponent(name)}%0AWhatsApp: ${encodeURIComponent(phone)}%0AServiço(s): ${encodeURIComponent(detail)}%0AProfissional(is): ${encodeURIComponent(who)}%0AData: ${encodeURIComponent(date)}%0AHorário: ${encodeURIComponent(fmt(start))}%0ATotal: ${encodeURIComponent('R$ '+total.toFixed(2).replace('.',','))}`;
+ $('bookingResult').classList.add('show');$('bookingResult').innerHTML=`<strong>Agendamento confirmado!</strong><br>${detail}<br>${date} às ${fmt(start)} • ${who}<br>Total: R$ ${total.toFixed(2).replace('.',',')}<div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${OWNER_WA}?text=${msg}">Enviar confirmação ao WhatsApp do Edson</a></div><small class="muted">Para avisar a equipe, toque no botão e envie a mensagem no WhatsApp.</small>`;
+ $('bookingForm').reset();$('braidDuration').style.display='none';refreshTimes();
+});
+function toggleAdmin(){$('admin').classList.toggle('show');if($('admin').classList.contains('show')){$('adminDate').value=$('adminDate').value||new Date().toISOString().slice(0,10);renderAgenda();$('admin').scrollIntoView({behavior:'smooth'})}}
+function showTab(tab,btn){['agenda','manual','blocks'].forEach(t=>$('tab-'+t).style.display=t===tab?'block':'none');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function renderAgenda(){
+ let d=$('adminDate').value;let arr=bookings.filter(b=>b.date===d).sort((a,b)=>a.start-b.start),el=$('appointments');
+ if(!arr.length){el.innerHTML='<div class="empty">Nenhum agendamento para esta data.</div>';return}
+ el.innerHTML=arr.map(b=>`<div class="appointment"><div><b>${fmt(b.start)} • ${esc(b.name)}</b><small>${b.keys.map(k=>svc[k].label).join(' + ')} • ${(b.assignments||[]).map(a=>a.pro).join(', ')} • R$ ${b.total.toFixed(2).replace('.',',')}</small><small>${esc(b.phone||'')} ${b.manual?'• Presencial':''}</small><span class="status">${b.status}</span></div><div class="actions"><button class="secondary" onclick="reschedule('${b.id}')">Reagendar</button><button class="danger" onclick="cancelBooking('${b.id}')">Cancelar</button></div></div>`).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('adminDate').addEventListener('change',renderAgenda);
+function cancelBooking(id){let b=bookings.find(x=>x.id===id);if(!b||!confirm('Cancelar este agendamento?'))return;b.status='Cancelado';bookings=bookings.filter(x=>x.id!==id);save();renderAgenda();refreshTimes();let msg=`Olá! O agendamento de ${b.name} para ${b.date} às ${fmt(b.start)} foi cancelado.`;window.open('https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(msg),'_blank')}
+function reschedule(id){let b=bookings.find(x=>x.id===id);if(!b)return;let date=prompt('Nova data (AAAA-MM-DD):',b.date);if(!date)return;if(!validDay(date)){alert('Escolha sexta, sábado ou domingo.');return}let time=prompt('Novo horário (HH:MM):',fmt(b.start));if(!time)return;let [h,m]=time.split(':').map(Number),start=h+m/60;let old=b.assignments;bookings=bookings.filter(x=>x.id!==id);let keys=b.keys,dur=b.duration;
+ let candidates=keys.includes('pigmentacao')?['Edson']:keys.includes('trancas')?['Diovana']:dateDay(date)===5?['Edson']:['Edson','Benjamin'];
+ let assignedNew=null;
+ // Re-evaluate each required professional; keep the previous professional when still eligible.
+ let needs=[];if(keys.includes('pigmentacao'))needs.push({pro:'Edson',duration:keys.filter(k=>k!=='trancas').reduce((a,k)=>a+svc[k].duration,0)});
+ if(keys.includes('trancas'))needs.push({pro:'Diovana',duration:dur-(keys.includes('corte')?svc.corte.duration:0)-(keys.includes('pigmentacao')?svc.pigmentacao.duration:0)});
+ if(keys.includes('corte')){let c=candidates.find(p=>free(p,date,start,svc.corte.duration));if(!c){bookings.push(b);alert('Não há profissional de corte disponível nesse horário.');return}let existing=needs.find(n=>n.pro===c);if(existing)existing.duration=Math.max(existing.duration,.5);else needs.push({pro:c,duration:.5})}
+ if(needs.some(n=>!pros[n.pro].days.includes(dateDay(date))||!free(n.pro,date,start,n.duration))){bookings.push(b);alert('Esse horário não está disponível para todos os serviços.');return}
+ b.date=date;b.start=start;b.assignments=needs.map(n=>({pro:n.pro,start,end:start+n.duration}));bookings.push(b);save();$('adminDate').value=date;renderAgenda();let msg=`Agendamento de ${b.name} reagendado para ${date} às ${fmt(start)}.`;window.open('https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(msg),'_blank')
+}
+function setManualPros(){let s=$('mService').value;let arr=s==='trancas'?['Diovana']:s==='pigmentacao'?['Edson']:['Edson','Benjamin'];$('mPro').innerHTML=arr.map(p=>`<option>${p}</option>`).join('');$('mBraidWrap').style.display=s==='trancas'?'block':'none'}
+$('mService').addEventListener('change',setManualPros);setManualPros();options($('mTime'));options($('blockTime'));
+$('mDate').addEventListener('change',()=>{if(!validDay($('mDate').value))alert('Atendimento somente sexta, sábado e domingo.')});
+$('manualForm').addEventListener('submit',e=>{e.preventDefault();let s=$('mService').value,p=$('mPro').value,d=$('mDate').value,t=Number($('mTime').value),dur=s==='trancas'?Number($('mBraid').value):svc[s].duration;if(!validDay(d)||!pros[p].days.includes(dateDay(d))||!free(p,d,t,dur)){alert('Profissional indisponível nesse horário.');return}let item={id:Date.now().toString(),name:$('mName').value,phone:$('mPhone').value,keys:[s],date:d,start:t,duration:dur,total:svc[s].price,assignments:[{pro:p,start:t,end:t+dur}],status:'Confirmado',manual:true};bookings.push(item);save();alert('Atendimento cadastrado!');$('adminDate').value=d;renderAgenda();e.target.reset();setManualPros()});
+$('blockForm').addEventListener('submit',e=>{e.preventDefault();let pro=$('blockPro').value,date=$('blockDate').value,start=Number($('blockTime').value),duration=Number($('blockDuration').value);if(!validDay(date)||!pros[pro].days.includes(dateDay(date))||!free(pro,date,start,duration)){alert('Não é possível bloquear: horário inválido ou já ocupado.');return}blocks.push({id:Date.now().toString(),pro,date,start,end:start+duration});save();renderBlocks();alert('Horário bloqueado!')});
+function renderBlocks(){$('blocksList').innerHTML=blocks.map(b=>`<div class="appointment"><div><b>${b.pro}</b><small>${b.date} • ${fmt(b.start)}–${fmt(b.end)}</small></div><button class="danger" onclick="removeBlock('${b.id}')">Remover bloqueio</button></div>`).join('')||'<p class="muted">Nenhum horário bloqueado.</p>'}
+function removeBlock(id){blocks=blocks.filter(b=>b.id!==id);save();renderBlocks();refreshTimes()}
+$('blockDate').addEventListener('change',()=>{if(!validDay($('blockDate').value))alert('A equipe atende sexta, sábado e domingo.')});
+$('mDate').min=new Date().toISOString().slice(0,10);$('date').min=new Date().toISOString().slice(0,10);$('blockDate').min=new Date().toISOString().slice(0,10);
+renderBlocks();renderAgenda();
+</script>
+</body></html>
